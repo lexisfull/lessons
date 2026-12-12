@@ -17,8 +17,6 @@ public class ATM {
         }
     }
 
-
-
     private final Set<String> permissibleCurrency = Set.of("RUB", "EUR");
 
     public Map<Integer, Integer> withdraw(int sum, String currency) {
@@ -29,31 +27,36 @@ public class ATM {
             return null;
         }
         Map<Integer, Integer> currentCurrency = currencies.get(currency);
-        if (currentCurrency == null || currentCurrency.isEmpty()) {
+        if (currentCurrency == null) {
             return null;
         }
-        Map<Integer, Integer> giveOut = new HashMap<>();
-        List<Integer> denominations = new ArrayList<>(currentCurrency.keySet());
-        denominations.sort(Comparator.reverseOrder());
-        for (int nom : denominations) {
-            int needed = sum / nom;
-            int available = currentCurrency.get(nom);
-            int count = Math.min(needed, available);
-            sum -= count * nom;
-            if (count > 0) {
-                giveOut.put(nom, count);
+        synchronized (currentCurrency) {
+            if (currentCurrency.isEmpty()) {
+                return null;
             }
-            if (sum == 0) {
-                break;
+            Map<Integer, Integer> giveOut = new HashMap<>();
+            List<Integer> denominations = new ArrayList<>(currentCurrency.keySet());
+            denominations.sort(Comparator.reverseOrder());
+            for (int nom : denominations) {
+                int needed = sum / nom;
+                int available = currentCurrency.get(nom);
+                int count = Math.min(needed, available);
+                sum -= count * nom;
+                if (count > 0) {
+                    giveOut.put(nom, count);
+                }
+                if (sum == 0) {
+                    break;
+                }
             }
+            if (sum > 0) {
+                return null;
+            }
+            for (int nom : giveOut.keySet()) {
+                int currentCunt = currentCurrency.get(nom) - giveOut.get(nom);
+                currentCurrency.put(nom, currentCunt);
+            }
+            return giveOut;
         }
-        if (sum > 0) {
-            return null;
-        }
-        for (int nom : giveOut.keySet()) {
-            int currentCunt = currentCurrency.get(nom) - giveOut.get(nom);
-            currentCurrency.put(nom, currentCunt);
-        }
-        return giveOut;
     }
 }
