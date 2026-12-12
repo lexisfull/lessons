@@ -5,13 +5,7 @@ import java.util.List;
 
 public class MergeIntervals {
 
-    public static void main(String[] args) {
-        int[][] intervals = {
-                {1, 3}, {5, 7}, {9, 10}
-        };
-        System.out.println(Arrays.deepToString(merge(intervals)));
-    }
-    public static int[][] merge(int[][] intervals) {
+    public int[][] merge(int[][] intervals) {
         Arrays.sort(intervals, Comparator.comparing(a -> a[0]));
         List<int[]> results = new ArrayList<>();
 
