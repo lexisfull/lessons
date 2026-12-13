@@ -5,24 +5,24 @@
 
 **Предисловие:** **Если ты ленивая жопа, можешь сразу подсмотреть решение. Если не можешь разобраться, посмотри подход. Решения не эталонные, твое решение может быть лучше или хуже моего, но любое решение написанное самостоятельно, лучше эталонного!**
 
-**Всего задач:** 29 · 28 LeetCode (14 Easy · 14 Medium) · 1 практическая
+В каталоге 31 задача LeetCode (15 Easy · 15 Medium · 1 Hard), из них 3 в работе. Также есть 6 практических примеров.
 
-**Навигация:**
-- Название задачи LeetCode → страница с условием
-- Ссылка «Решение» → Java-файл в репозитории
+Название задачи LeetCode ведёт к условию. Ссылки «Решение» и «Заготовка» ведут к Java-файлам.
 
 ## Содержание
 
-- [Массивы и хеширование](#массивы-и-хеширование)
-- [Два указателя](#два-указателя)
-- [Связные списки](#связные-списки)
-- [Бинарные деревья](#бинарные-деревья)
-- [Бинарный поиск](#бинарный-поиск)
-- [Строки и генерация последовательностей](#строки-и-генерация-последовательностей)
-- [Стек](#стек)
-- [Очередь и скользящее окно](#очередь-и-скользящее-окно)
-- [Интервалы](#интервалы)
-- [Практические задачи](#практические-задачи)
+- [Массивы и хеширование](#массивы-и-хеширование) · [`arrays`](src/arrays/)
+- [Два указателя](#два-указателя) · [`twopointers`](src/twopointers/)
+- [Связные списки](#связные-списки) · [`linkedlist`](src/linkedlist/)
+- [Бинарные деревья](#бинарные-деревья) · [`trees`](src/trees/)
+- [Бинарный поиск](#бинарный-поиск) · [`binarysearch`](src/binarysearch/)
+- [Строки и генерация последовательностей](#строки-и-генерация-последовательностей) · [`strings`](src/strings/)
+- [Стек](#стек) · [`stack`](src/stack/)
+- [Скользящее окно](#скользящее-окно) · [`slidingwindow`](src/slidingwindow/)
+- [Очередь](#очередь) · [`queue`](src/queue/)
+- [Интервалы](#интервалы) · [`intervals`](src/intervals/)
+- [Практические задачи](#практические-задачи) · [`practice`](src/practice/), [`lambda`](src/lambda/), [`multi`](src/multi/) и [`com.multithreading.practice`](src/com/multithreading/practice/)
+- [Сборка и запуск](#сборка-и-запуск)
 
 ---
 
@@ -30,7 +30,7 @@
 
 ### [349. Intersection of Two Arrays](https://leetcode.com/problems/intersection-of-two-arrays/) · Easy
 
-- **Решение:** [IntersectionTwoArrays.java](src/IntersectionTwoArrays.java)
+- **Решение:** [IntersectionTwoArrays.java](src/arrays/IntersectionTwoArrays.java)
 - **Алгоритм:** HashSet.
 - **Задача:** найти общие уникальные элементы двух массивов.
 - **Подход:** сохраняем элементы первого массива в HashSet, затем проверяем элементы второго. `remove()` исключает повторное попадание числа в результат.
@@ -39,7 +39,7 @@
 
 ### [121. Best Time to Buy and Sell Stock](https://leetcode.com/problems/best-time-to-buy-and-sell-stock/) · Easy
 
-- **Решение:** [BestTimeToBuyAndSellStock.java](src/BestTimeToBuyAndSellStock.java)
+- **Решение:** [BestTimeToBuyAndSellStock.java](src/arrays/BestTimeToBuyAndSellStock.java)
 - **Алгоритм:** One Pass + Running Minimum (минимальная цена на пройденном участке).
 - **Задача:** найти максимальную прибыль от одной покупки и одной последующей продажи акции. Если прибыль получить невозможно, вернуть `0`.
 - **Подход:** запоминаем минимальную цену `minPrice`, встреченную при проходе массива слева направо. Для каждого дня вычисляем возможную прибыль от продажи по текущей цене: `prices[i] - minPrice`. Если она больше предыдущего максимума `benefit`, обновляем его. При встрече более низкой цены обновляем `minPrice`. После одного прохода возвращаем максимальную прибыль.
@@ -48,7 +48,7 @@
 
 ### [724. Find Pivot Index](https://leetcode.com/problems/find-pivot-index/) · Easy
 
-- **Решение:** [FindPivotIndex.java](src/FindPivotIndex.java)
+- **Решение:** [FindPivotIndex.java](src/arrays/FindPivotIndex.java)
 - **Алгоритм:** Prefix Sum / Running Sum (накопительные суммы).
 - **Задача:** найти самый левый индекс массива, для которого сумма элементов слева равна сумме элементов справа. Элемент на самом индексе не учитывается.
 - **Подход:** сначала вычисляем сумму всех элементов массива и сохраняем её в `rightSum`, а `leftSum` устанавливаем в `0`. Затем идём слева направо: добавляем предыдущий элемент к `leftSum` (кроме первой позиции), вычитаем текущий из `rightSum` и сравниваем суммы. При равенстве возвращаем текущий индекс; если подходящего индекса нет — `-1`.
@@ -57,7 +57,7 @@
 
 ### [66. Plus One](https://leetcode.com/problems/plus-one/) · Easy
 
-- **Решение:** [PlusOne.java](src/PlusOne.java)
+- **Решение:** [PlusOne.java](src/arrays/PlusOne.java)
 - **Алгоритм:** Array Traversal + Carry (перенос разряда).
 - **Задача:** увеличить на единицу неотрицательное целое число, представленное массивом десятичных цифр.
 - **Подход:** проходим массив справа налево. Если текущая цифра меньше `9`, увеличиваем её на единицу и сразу возвращаем массив. Если равна `9`, заменяем её на `0` и переносим единицу в следующий разряд. Когда все цифры были девятками, создаём массив на один элемент длиннее и записываем `1` в начало; остальные элементы остаются нулями.
@@ -70,7 +70,7 @@
 
 ### [15. 3Sum](https://leetcode.com/problems/3sum/) · Medium
 
-- **Решение:** [S3Sum.java](src/S3Sum.java)
+- **Решение:** [S3Sum.java](src/twopointers/S3Sum.java)
 - **Алгоритм:** Sorting + Two Pointers; альтернативный подход — HashSet.
 - **Задача:** найти все уникальные тройки элементов массива, сумма которых равна нулю. Индексы трёх элементов должны быть различными.
 - **Подход:** сначала сортируем массив. Затем фиксируем первый элемент `nums[i]` и ищем пару с противоположной суммой двумя указателями `left = i + 1` и `reight = nums.length - 1`. Если сумма трёх чисел меньше нуля, сдвигаем левый указатель вправо; если больше — правый влево. При нулевой сумме добавляем тройку в результат и сдвигаем оба указателя. Для удаления повторяющихся троек используется `HashSet<List<Integer>>`.
@@ -80,7 +80,7 @@
 
 ### [11. Container With Most Water](https://leetcode.com/problems/container-with-most-water/) · Medium
 
-- **Решение:** [ContainerWithMostWater.java](src/ContainerWithMostWater.java)
+- **Решение:** [ContainerWithMostWater.java](src/twopointers/ContainerWithMostWater.java)
 - **Алгоритм:** Two Pointers.
 - **Задача:** найти две вертикальные линии, которые вместе с осью X образуют контейнер, вмещающий максимальное количество воды.
 - **Подход:** устанавливаем `left` в начало массива, а `reight` — в конец. Вычисляем площадь как `Math.min(height[left], height[reight]) * length` и обновляем максимум `res`. Сдвигаем указатель со стороны меньшей высоты; при равных высотах — правый. Более высокая граница не увеличит площадь при прежней меньшей высоте и сокращении ширины. После каждого шага уменьшаем `length` на один: она всегда равна `reight - left`. Возвращаем максимальную найденную площадь.
@@ -88,7 +88,7 @@
 
 ### [26. Remove Duplicates from Sorted Array](https://leetcode.com/problems/remove-duplicates-from-sorted-array/) · Easy
 
-- **Решение:** [RemoveDuplicatesFromSortedArray.java](src/RemoveDuplicatesFromSortedArray.java)
+- **Решение:** [RemoveDuplicatesFromSortedArray.java](src/twopointers/RemoveDuplicatesFromSortedArray.java)
 - **Алгоритм:** Two Pointers.
 - **Задача:** удалить дубликаты из отсортированного массива на месте и вернуть количество уникальных элементов.
 - **Подход:** `left` указывает на последний уникальный элемент, а `i` проходит массив. При обнаружении нового значения записываем его в `nums[left + 1]` и сдвигаем `left`. Для пустого массива возвращаем `0`, иначе — `left + 1`. Первые элементы массива до возвращённой длины содержат уникальные значения.
@@ -96,7 +96,7 @@
 
 ### [283. Move Zeroes](https://leetcode.com/problems/move-zeroes/) · Easy
 
-- **Решение:** [MoveZeroes.java](src/MoveZeroes.java)
+- **Решение:** [MoveZeroes.java](src/twopointers/MoveZeroes.java)
 - **Алгоритм:** Two Pointers + In-place Swap.
 - **Задача:** переместить все нули в конец массива, сохранив относительный порядок ненулевых элементов и не создавая отдельный массив.
 - **Подход:** указатель `i` последовательно просматривает массив, а `left` отслеживает позицию первого нуля, который можно заменить ненулевым элементом. Если `nums[left] == 0`, а `nums[i] != 0`, меняем элементы местами. После этого сдвигаем `left` вперёд через ненулевые элементы, не обгоняя `i`. Таким образом ненулевые значения сохраняют исходный порядок, а нули постепенно перемещаются вправо.
@@ -105,7 +105,7 @@
 
 ### [167. Two Sum II — Input Array Is Sorted](https://leetcode.com/problems/two-sum-ii-input-array-is-sorted/) · Medium
 
-- **Решение:** [TwoSumIISortedArray.java](src/TwoSumIISortedArray.java)
+- **Решение:** [TwoSumIISortedArray.java](src/twopointers/TwoSumIISortedArray.java)
 - **Алгоритм:** Two Pointers.
 - **Задача:** найти индексы двух чисел, сумма которых равна target.
 - **Подход:** два указателя находятся в начале и конце отсортированного массива. Если сумма больше target, сдвигаем правый указатель влево. Если меньше — левый вправо.
@@ -113,7 +113,7 @@
 
 ### [125. Valid Palindrome](https://leetcode.com/problems/valid-palindrome/) · Easy
 
-- **Решение:** [ValidPalindrome.java](src/ValidPalindrome.java)
+- **Решение:** [ValidPalindrome.java](src/twopointers/ValidPalindrome.java)
 - **Алгоритм:** Two Pointers.
 - **Задача:** проверить, является ли строка палиндромом, игнорируя регистр и символы, не являющиеся буквами или цифрами.
 - **Подход:** устанавливаем указатели на начало и конец строки. Пропускаем неподходящие символы через `Character.isLetterOrDigit()`, сравниваем оставшиеся символы через `Character.toLowerCase()`.
@@ -125,7 +125,7 @@
 
 ### [141. Linked List Cycle](https://leetcode.com/problems/linked-list-cycle/) · Easy
 
-- **Решение:** [LinkedListCycle.java](src/LinkedListCycle.java)
+- **Решение:** [LinkedListCycle.java](src/linkedlist/LinkedListCycle.java)
 - **Алгоритм:** Floyd's Cycle Detection (Slow/Fast Pointers).
 - **Задача:** определить наличие цикла в односвязном списке.
 - **Подход:** медленный указатель проходит один узел, быстрый — два. Если указатели встретились, цикл существует.
@@ -133,10 +133,15 @@
 
 ### [707. Design Linked List](https://leetcode.com/problems/design-linked-list/) · Medium
 
-- **Решение:** [MyLinkedList.java](src/MyLinkedList.java)
+- **Решение:** [MyLinkedList.java](src/linkedlist/MyLinkedList.java)
 - **Алгоритм:** собственная реализация Linked List.
 - **Задача:** реализовать получение, добавление и удаление элементов связного списка.
 - **Что тренирует:** ссылки между узлами, head, индексы, граничные случаи.
+
+### [21. Merge Two Sorted Lists](https://leetcode.com/problems/merge-two-sorted-lists/) · Easy · в работе
+
+- [Заготовка](src/linkedlist/MergeTwoSortedLists.java)
+- Нужно объединить два отсортированных связных списка в один отсортированный список.
 
 ---
 
@@ -144,7 +149,7 @@
 
 ### [104. Maximum Depth of Binary Tree](https://leetcode.com/problems/maximum-depth-of-binary-tree/) · Easy
 
-- **Решение:** [MaximumDepthOfBinaryTree.java](src/MaximumDepthOfBinaryTree.java)
+- **Решение:** [MaximumDepthOfBinaryTree.java](src/trees/MaximumDepthOfBinaryTree.java)
 - **Алгоритм:** Iterative DFS (Depth-First Search) + два стека через `ArrayDeque`.
 - **Задача:** найти максимальную глубину бинарного дерева — количество узлов на самом длинном пути от корня до листа.
 - **Подход:** если корень отсутствует, возвращаем `0`. Иначе помещаем корень в стек узлов, а глубину `1` — в параллельный стек глубин. На каждом шаге извлекаем узел и соответствующую ему глубину, обновляем максимум и добавляем существующих потомков с глубиной на единицу больше. После обхода возвращаем максимальную найденную глубину.
@@ -157,7 +162,7 @@
 
 ### [704. Binary Search](https://leetcode.com/problems/binary-search/) · Easy
 
-- **Решение:** [BinarySearch.java](src/BinarySearch.java)
+- **Решение:** [BinarySearch.java](src/binarysearch/BinarySearch.java)
 - **Алгоритм:** Binary Search (бинарный поиск).
 - **Задача:** найти индекс `target` в отсортированном по возрастанию массиве `nums` или вернуть `-1`, если элемента нет.
 - **Подход:** задаём границы поиска `left = 0` и `right = nums.length - 1`. Пока `left <= right`, вычисляем середину `mid`. Если `nums[mid]` совпадает с `target`, возвращаем индекс. Если значение больше искомого, сдвигаем правую границу на `mid - 1`; иначе сдвигаем левую на `mid + 1`. Так на каждом шаге отбрасываем примерно половину оставшегося диапазона.
@@ -170,7 +175,7 @@
 
 ### [5. Longest Palindromic Substring](https://leetcode.com/problems/longest-palindromic-substring/) · Medium
 
-- **Решение:** [LongestPalindromicSubstring.java](src/LongestPalindromicSubstring.java)
+- **Решение:** [LongestPalindromicSubstring.java](src/strings/LongestPalindromicSubstring.java)
 - **Алгоритм:** Expand Around Center (расширение от центра).
 - **Задача:** найти самую длинную подстроку, которая одинаково читается слева направо и справа налево.
 - **Подход:** перебираем все позиции строки как возможные центры палиндрома. Для каждой позиции расширяем границы в двух вариантах: от одного символа `(i, i)` для нечётной длины и от двух соседних `(i, i + 1)` для чётной. Пока символы на границах совпадают, расширяемся и обновляем индексы самого длинного найденного палиндрома.
@@ -179,7 +184,7 @@
 
 ### [8. String to Integer (atoi)](https://leetcode.com/problems/string-to-integer-atoi/) · Medium
 
-- **Решение:** [StringToIntegerAtoi.java](src/StringToIntegerAtoi.java)
+- **Решение:** [StringToInteger.java](src/strings/StringToInteger.java)
 - **Алгоритм:** String Parsing + Overflow Check.
 - **Задача:** преобразовать строку в 32-битное целое число с учётом начальных пробелов, необязательного знака, остановки на первом нечисловом символе и ограничений `int`.
 - **Подход:** пропускаем начальные пробелы, считываем знак и последовательно собираем число из цифр. Для отрицательных значений результат сразу накапливается со знаком минус. Перед каждым умножением на 10 проверяем, не выйдет ли результат за пределы `Integer.MIN_VALUE` или `Integer.MAX_VALUE`; при переполнении возвращаем соответствующую границу.
@@ -188,7 +193,7 @@
 
 ### [481. Magical String](https://leetcode.com/problems/magical-string/) · Medium
 
-- **Решение:** [MagicString.java](src/MagicString.java)
+- **Решение:** [MagicalString.java](src/strings/MagicalString.java)
 - **Алгоритм:** Two Pointers + Simulation.
 - **Задача:** посчитать количество единиц среди первых n символов магической строки.
 - **Подход:** генерация последовательности с использованием указателя длины группы и чередования символов.
@@ -200,7 +205,7 @@
 
 ### [402. Remove K Digits](https://leetcode.com/problems/remove-k-digits/) · Medium
 
-- **Решение:** [RemoveKDigits.java](src/RemoveKDigits.java)
+- **Решение:** [RemoveKDigits.java](src/stack/RemoveKDigits.java)
 - **Алгоритм:** Greedy + Monotonic Stack (жадный алгоритм и монотонный стек).
 - **Задача:** удалить из десятичного числа ровно `k` цифр так, чтобы получившееся число было минимальным.
 - **Подход:** идём по цифрам слева направо и храним их в стеке `ArrayDeque`. Пока текущая цифра меньше вершины стека и удаления ещё доступны, убираем более крупную предыдущую цифру. Затем добавляем текущую. Если после прохода осталось `k > 0`, удаляем цифры с конца числа. Собираем ответ из стека, убираем ведущие нули и возвращаем минимальное число.
@@ -209,7 +214,7 @@
 
 ### [503. Next Greater Element II](https://leetcode.com/problems/next-greater-element-ii/) · Medium
 
-- **Решение:** [NextGreaterElementII.java](src/NextGreaterElementII.java)
+- **Решение:** [NextGreaterElementII.java](src/stack/NextGreaterElementII.java)
 - **Алгоритм:** Monotonic Stack + Circular Array (монотонный стек и циклический массив).
 - **Задача:** для каждого элемента найти первый больший элемент справа с учётом циклического перехода от конца массива к началу. Если большего элемента нет, вернуть `-1` для этой позиции.
 - **Подход:** заполняем массив ответов значением `-1`. Дважды проходим исходный массив, возвращаясь к началу после первого прохода. Стек `ArrayDeque` хранит индексы, для которых больший элемент пока не найден. Если текущий элемент больше значения по индексу на вершине стека, извлекаем этот индекс и записываем текущий элемент в ответ. **Индексы добавляем в стек только на первом проходе**; второй проход нужен для обработки оставшихся позиций.
@@ -218,7 +223,7 @@
 
 ### [739. Daily Temperatures](https://leetcode.com/problems/daily-temperatures/) · Medium
 
-- **Решение:** [DailyTemperatures.java](src/DailyTemperatures.java)
+- **Решение:** [DailyTemperatures.java](src/stack/DailyTemperatures.java)
 - **Алгоритм:** Monotonic Stack (монотонный стек индексов) через `ArrayDeque`.
 - **Задача:** для каждого дня определить, через сколько дней температура впервые станет выше текущей. Если более тёплого дня нет, оставить `0`.
 - **Подход:** идём по массиву слева направо и храним в стеке индексы дней, для которых более высокая температура ещё не найдена. Пока текущая температура выше температуры на вершине стека, извлекаем индекс `previous` и записываем `answer[previous] = i - previous`. Затем добавляем индекс текущего дня. Температуры по индексам в стеке остаются в невозрастающем порядке.
@@ -227,7 +232,7 @@
 
 ### [150. Evaluate Reverse Polish Notation](https://leetcode.com/problems/evaluate-reverse-polish-notation/) · Medium
 
-- **Решение:** [EvaluateReversePolishNotation.java](src/EvaluateReversePolishNotation.java)
+- **Решение:** [EvaluateReversePolishNotation.java](src/stack/EvaluateReversePolishNotation.java)
 - **Алгоритм:** Stack (LIFO) через `ArrayDeque` + Switch Expression.
 - **Задача:** вычислить значение арифметического выражения в обратной польской записи, где операторы записываются после операндов.
 - **Подход:** последовательно читаем токены. Числа преобразуем через `Integer.valueOf()` и помещаем в стек. При встрече оператора извлекаем два значения: сначала `num2`, затем `num1`; вычисляем `num1 + num2`, `num1 - num2`, `num1 * num2` или `num1 / num2` и возвращаем результат в стек. После обработки всех токенов в стеке остаётся ответ.
@@ -236,7 +241,7 @@
 
 ### [844. Backspace String Compare](https://leetcode.com/problems/backspace-string-compare/) · Easy
 
-- **Решение:** [BackspaceStringCompare.java](src/BackspaceStringCompare.java)
+- **Решение:** [BackspaceStringCompare.java](src/stack/BackspaceStringCompare.java)
 - **Алгоритм:** Stack (LIFO) через `ArrayDeque`.
 - **Задача:** сравнить две строки после обработки символов `#`, где каждый `#` удаляет предыдущий символ, если он есть.
 - **Подход:** отдельно обрабатываем каждую строку с помощью стека. Обычные символы добавляем через `push()`, а при `#` удаляем верхний элемент через `pop()`, если стек не пуст. Затем сравниваем размеры стеков и попарно извлекаем оставшиеся символы. Если хотя бы одна пара различается, возвращаем `false`; иначе строки эквивалентны.
@@ -245,19 +250,24 @@
 
 ### [20. Valid Parentheses](https://leetcode.com/problems/valid-parentheses/) · Easy
 
-- **Решение:** [ValidParentheses.java](src/ValidParentheses.java)
+- **Решение:** [ValidParentheses.java](src/stack/ValidParentheses.java)
 - **Алгоритм:** Stack (LIFO) через ArrayDeque.
 - **Задача:** проверить правильность вложенности и закрытия скобок.
 - **Подход:** открывающие скобки помещаются в стек, закрывающие сравниваются с последней добавленной скобкой. Для сопоставления используется Map.
 - **Сложность:** O(n) по времени, O(n) по памяти.
 
+### [316. Remove Duplicate Letters](https://leetcode.com/problems/remove-duplicate-letters/) · Medium · в работе
+
+- [Заготовка](src/stack/RemoveDuplicateLetters.java)
+- Нужно получить лексикографически наименьшую подпоследовательность, содержащую каждую букву исходной строки ровно один раз.
+
 ---
 
-## Очередь и скользящее окно
+## Скользящее окно
 
 ### [3. Longest Substring Without Repeating Characters](https://leetcode.com/problems/longest-substring-without-repeating-characters/) · Medium
 
-- **Решение:** [LongestSubstringWithoutRepeatingCharacters.java](src/LongestSubstringWithoutRepeatingCharacters.java)
+- **Решение:** [LongestSubstringWithoutRepeatingCharacters.java](src/slidingwindow/LongestSubstringWithoutRepeatingCharacters.java)
 - **Алгоритм:** Sliding Window + HashSet.
 - **Задача:** найти длину самой длинной подстроки без повторяющихся символов.
 - **Подход:** храним символы текущего окна в HashSet. Если очередной символ уже есть в множестве, удаляем символы с левого края и сдвигаем `left`, пока повтор не исчезнет. Добавляем новый символ и обновляем максимальный размер окна.
@@ -265,7 +275,7 @@
 
 ### [643. Maximum Average Subarray I](https://leetcode.com/problems/maximum-average-subarray-i/) · Easy
 
-- **Решение:** [MaximumAverageSubarrayI.java](src/MaximumAverageSubarrayI.java)
+- **Решение:** [MaximumAverageSubarrayI.java](src/slidingwindow/MaximumAverageSubarrayI.java)
 - **Алгоритм:** Sliding Window фиксированной длины.
 - **Задача:** найти максимальное среднее значение среди непрерывных подмассивов длины `k`.
 - **Подход:** считаем сумму первых `k` элементов и сохраняем её как текущий максимум. При сдвиге окна вычитаем уходящий элемент и прибавляем новый, обновляя максимальную сумму. Возвращаем `(double) max / k`.
@@ -273,15 +283,24 @@
 
 ### [438. Find All Anagrams in a String](https://leetcode.com/problems/find-all-anagrams-in-a-string/) · Medium
 
-- **Решение:** [FindAllAnagramsInString.java](src/FindAllAnagramsInString.java)
+- **Решение:** [FindAllAnagramsInString.java](src/slidingwindow/FindAllAnagramsInString.java)
 - **Алгоритм:** Sliding Window фиксированной длины + Frequency Array.
 - **Задача:** найти все начальные индексы подстрок `s`, являющихся анаграммами строки `p`.
 - **Подход:** создаём два массива частот на 26 букв: для `p` и первого окна строки `s` длиной `p.length()`. Сравниваем массивы через `Arrays.equals()` и, если они совпадают, добавляем `left` в результат. При сдвиге окна уменьшаем частоту уходящего символа и увеличиваем частоту входящего, затем передвигаем оба указателя. Если `p` длиннее `s`, возвращаем пустой список.
 - **Сложность:** O(n) по времени при фиксированном алфавите из 26 букв, O(1) дополнительной памяти без учёта результата.
 
+### [76. Minimum Window Substring](https://leetcode.com/problems/minimum-window-substring/) · Hard · в работе
+
+- [Заготовка](src/slidingwindow/MinimumWindowSubstring.java)
+- Нужно найти кратчайшую подстроку `s`, содержащую все символы `t` с учётом повторений.
+
+---
+
+## Очередь
+
 ### [933. Number of Recent Calls](https://leetcode.com/problems/number-of-recent-calls/) · Easy
 
-- **Решение:** [RecentCounter.java](src/RecentCounter.java)
+- **Решение:** [RecentCounter.java](src/queue/RecentCounter.java)
 - **Алгоритм:** Queue (FIFO) + Sliding Window.
 - **Задача:** подсчитать количество запросов за последние 3000 миллисекунд.
 - **Подход:** добавляем время нового запроса в очередь, удаляем запросы старше `t - 3000` и возвращаем размер очереди.
@@ -293,7 +312,7 @@
 
 ### [56. Merge Intervals](https://leetcode.com/problems/merge-intervals/) · Medium
 
-- **Решение:** [MergeIntervals.java](src/MergeIntervals.java)
+- **Решение:** [MergeIntervals.java](src/intervals/MergeIntervals.java)
 - **Алгоритм:** Sorting + Linear Scan (сортировка и линейный проход).
 - **Задача:** объединить все пересекающиеся интервалы и вернуть массив непересекающихся интервалов, покрывающих те же значения.
 - **Подход:** сортируем интервалы по левой границе через `Arrays.sort()` и `Comparator.comparingInt(a -> a[0])` (в исходном решении используется `Comparator.comparing(a -> a[0])`). Последовательно сравниваем `current = intervals[i]` и `next = intervals[i + 1]`. Если `current[1] >= next[0]`, переносим левую границу текущего интервала в `next[0]`, а правую определяем через `Math.max(current[1], next[1])`. На следующей итерации объединённый `next` становится `current`. Если пересечения нет, добавляем `current` в список `results`. После цикла добавляем последний интервал и возвращаем `results.toArray(new int[0][])`.
@@ -306,13 +325,30 @@
 
 ### ATM — выдача наличных (Greedy)
 
-- **Решение:** [ATM.java](src/ATM.java)
+- **Решение:** [ATM.java](src/practice/ATM.java)
 - **Алгоритм:** Greedy + Sorting + HashMap.
 - **Задача:** реализовать банкомат, который хранит количество купюр по номиналам для разных валют и пытается выдать запрошенную сумму из имеющихся банкнот.
 - **Подход:** в конструкторе создаём независимые копии карт с остатками купюр. При снятии проверяем валюту, сумму и доступность банкнот, сортируем номиналы по убыванию и последовательно выбираем максимально возможное количество купюр каждого номинала. Сначала формируем план выдачи в отдельной карте `giveOut`. Только если оставшаяся сумма равна нулю, уменьшаем остатки банкнот; иначе возвращаем `null` без изменения состояния банкомата.
 - **Сложность:** O(k log k) по времени и O(k) по дополнительной памяти на одно снятие, где `k` — количество номиналов выбранной валюты.
 - **Особенность:** жадный выбор не гарантирует нахождение комбинации во всех системах номиналов. Например, при наличии одной купюры 50 и трёх купюр 20 запрос на 60 не будет выполнен этим алгоритмом, хотя его можно выдать тремя купюрами по 20. Для гарантированного поиска решения потребовался бы другой алгоритм. Входные номиналы и количества также предполагаются корректными.
 
----
+### Лямбда-выражения
 
-`src/Main.java` — вспомогательный файл, не отдельная задача LeetCode.
+- [Calculate.java](src/lambda/Calculate.java) показывает, как передавать операцию над двумя числами через `BiFunction`.
+- [Filter.java](src/lambda/Filter.java) показывает фильтрацию и преобразование списка с помощью `Predicate`, `Function` и `Consumer`.
+
+### Многопоточность
+
+- [Multi.java](src/multi/Multi.java) делит диапазон между потоками и суммирует их результаты.
+- [AtomicCounter.java](src/com/multithreading/practice/AtomicCounter.java) реализует потокобезопасный счётчик на `AtomicInteger`.
+- [SynchronizedCounter.java](src/com/multithreading/practice/SynchronizedCounter.java) реализует потокобезопасный счётчик с помощью `synchronized`.
+
+## Сборка и запуск
+
+В IntelliJ IDEA проект настроен на JDK 21. Из корня репозитория можно скомпилировать исходники и запустить пример с полным именем класса.
+
+```bash
+mkdir -p out
+find src -name '*.java' -print0 | xargs -0 javac -encoding UTF-8 -d out
+java -cp out strings.MagicalString
+```
